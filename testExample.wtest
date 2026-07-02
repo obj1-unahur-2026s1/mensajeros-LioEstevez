@@ -1,9 +1,15 @@
-import example.pepita
+import transportes.*
+import destinos.*
+import mensajeros.*
 
-describe "group of tests for pepita" {
+test "Roberto puede llevar un paquete que está pago en un camión que tiene un acoplado" {
+    paquete.pagar()
+    camion.acoplar()
+    assert.that(paquete.puedeEntregarlo_A_(roberto, puenteBrooklyn))
+}
 
-  test "pepita has initial energy" {
-    assert.equals(100, pepita.energy())
-  }
-
+test "neo con crédito no puede llevar un paquete que no está pago a la matrix" {
+    neo.cargarCredito()
+    paquete.reembolsar()
+    assert.notThat(paquete.puedeEntregarlo_A_(neo, laMatrix))
 }
